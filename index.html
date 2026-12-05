@@ -268,7 +268,6 @@
         <h2>Tell us about your project</h2>
         <p class="section-lead" style="margin-bottom:0">Share a few details and we will reply within one business day.</p>
         <div class="contact-list">
-          <a href="mailto:hello@thirdeyeconsultancy.com.au"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2.5"/><path d="M3 6l9 7 9-7"/></svg>hello@thirdeyeconsultancy.com.au</a>
           <a href="https://www.linkedin.com/company/thirdeye-consultancy" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 11-.01 5 2.5 2.5 0 01.01-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.2c0-1.24-.02-2.84-1.73-2.84-1.73 0-2 1.35-2 2.75V21h-4z"/></svg>LinkedIn</a>
           <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0114 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Melbourne, Australia</div>
         </div>
@@ -315,15 +314,13 @@
   <footer>
     <div class="container foot">
       <span>&copy; <span id="year">2026</span> THIRDEYE CONSULTANCY PTY LTD · Melbourne, Australia</span>
-      <span><a href="mailto:hello@thirdeyeconsultancy.com.au">hello@thirdeyeconsultancy.com.au</a></span>
+      <span><a href="https://www.linkedin.com/company/thirdeye-consultancy" target="_blank" rel="noopener">LinkedIn</a></span>
     </div>
   </footer>
 
   <script>
-    // Settings: paste your Formspree form URL here to receive enquiries by email.
-    // Leave empty to open the visitor's email app instead.
+    // Formspree form URL. Enquiries are emailed to the address set in Formspree, never shown here.
     const FORM_ENDPOINT = "";
-    const CONTACT_EMAIL = "hello@thirdeyeconsultancy.com.au";
 
     const nav = document.getElementById('nav');
     addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 20), { passive: true });
@@ -347,10 +344,7 @@
         status.className = 'status err'; status.textContent = 'Please fill in your name, a valid email, the service and a message.'; return;
       }
       if (!FORM_ENDPOINT) {
-        const body = `Name: ${d.name}\nEmail: ${d.email}\nCompany: ${d.company || '-'}\nPhone: ${d.phone || '-'}\nService: ${d.service}\nBudget: ${d.budget || 'Not sure yet'}\n\n${d.message}`;
-        location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Enquiry: ' + d.service + ' – ' + d.name)}&body=${encodeURIComponent(body)}`;
-        status.className = 'status ok'; status.textContent = 'Your email app should open now. Just press Send.';
-        return;
+        status.className = 'status err'; status.textContent = 'Our form is being set up. Please message us on LinkedIn for now.'; return;
       }
       btn.disabled = true; btn.textContent = 'Sending…';
       try {
@@ -358,7 +352,7 @@
         if (!r.ok) throw new Error();
         form.reset(); status.className = 'status ok'; status.textContent = 'Thanks! We got your enquiry and will reply within one business day.';
       } catch {
-        status.className = 'status err'; status.textContent = `Sorry, that did not send. Please email us at ${CONTACT_EMAIL}.`;
+        status.className = 'status err'; status.textContent = 'Sorry, that did not send. Please try again, or message us on LinkedIn.';
       } finally { btn.disabled = false; btn.innerHTML = 'Send enquiry &rarr;'; }
     });
   </script>
